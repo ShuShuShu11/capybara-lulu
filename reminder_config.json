@@ -1,0 +1,19 @@
+{
+  "work_hours": {
+    "morning_start": "08:30",
+    "morning_end": "12:00",
+    "afternoon_start": "13:00",
+    "afternoon_end": "17:30"
+  },
+  "reminders": [
+    { "time": "09:00", "message": "早上好呀萍萍～起来活动一下，伸展伸展！", "gif": "get moving", "intent": "🏃 活动提醒" },
+    { "time": "09:50", "message": "喝杯水吧，补充水分很重要哦～", "gif": "drink", "intent": "💧 喝水提醒" },
+    { "time": "10:40", "message": "动一动啦，站起来走走，促进血液循环～", "gif": "get moving", "intent": "🏃 活动提醒" },
+    { "time": "11:30", "message": "快到午饭时间了，再坚持一下下～", "gif": "miss you", "intent": "🍽️ 午餐提醒" },
+    { "time": "13:30", "message": "下午好呀～休息够了吗？起来动一动吧！", "gif": "get moving", "intent": "🏃 活动提醒" },
+    { "time": "14:20", "message": "喝杯水休息一下，别忘了照顾自己～", "gif": "drink", "intent": "💧 喝水提醒" },
+    { "time": "15:10", "message": "眼睛累了嘛？休息一下，看看窗外～", "gif": "miss you", "intent": "😴 休息提醒" },
+    { "time": "16:00", "message": "再喝口水，活动活动～", "gif": "drink", "intent": "💧 喝水提醒" },
+    { "time": "16:50", "message": "快下班啦～站起来活动活动，准备收工！", "gif": "get moving", "intent": "🏃 活动提醒" }
+  ]
+}
