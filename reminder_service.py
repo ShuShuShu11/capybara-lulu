@@ -1,5 +1,6 @@
 import json
 import os
+import sys
 import threading
 import time
 from datetime import datetime, timedelta
@@ -12,6 +13,15 @@ class ReminderService:
         self.reminders = []
         self.triggered_today = set()
         self._running = False
+
+        # 如果配置文件不存在，使用打包后的目录
+        if not os.path.exists(config_path):
+            if getattr(sys, 'frozen', False):
+                base_dir = getattr(sys, '_MEIPASS', os.path.dirname(sys.executable))
+            else:
+                base_dir = os.path.dirname(os.path.abspath(__file__))
+            config_path = os.path.join(base_dir, "reminder_config.json")
+
         self._load_config()
 
     def _load_config(self):

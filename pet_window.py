@@ -1,9 +1,14 @@
 import os
 import random
+import sys
 import tkinter as tk
 from PIL import Image, ImageTk, ImageSequence
 
-PIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pic")
+if getattr(sys, 'frozen', False):
+    BASE_DIR = getattr(sys, '_MEIPASS', os.path.dirname(sys.executable))
+else:
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+PIC_DIR = os.path.join(BASE_DIR, "pic")
 
 GIF_MAP = {
     "get moving": ["get moving v1.gif", "get moving v2.gif"],
@@ -147,9 +152,13 @@ class CountdownPanel:
         if next_info:
             self.time_label.config(text=next_info["countdown"])
             self.intent_label.config(text=next_info["intent"])
+            if not self.win.winfo_viewable():
+                self.win.deiconify()
         else:
-            self.time_label.config(text="下班啦")
-            self.intent_label.config(text="休息中～")
+            self.time_label.config(text="休息中")
+            self.intent_label.config(text="非工作时间")
+            if not self.win.winfo_viewable():
+                self.win.deiconify()
 
     def _on_drag_start(self, event):
         self._user_dragging = True

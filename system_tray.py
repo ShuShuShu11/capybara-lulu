@@ -1,10 +1,14 @@
 import os
-import io
+import sys
 import pystray
 from PIL import Image
 from pystray import MenuItem as Item
 
-PIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pic")
+if getattr(sys, 'frozen', False):
+    BASE_DIR = getattr(sys, '_MEIPASS', os.path.dirname(sys.executable))
+else:
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+PIC_DIR = os.path.join(BASE_DIR, "pic")
 
 
 class SystemTray:

@@ -4,8 +4,12 @@ import threading
 import time
 from datetime import datetime
 
-# 相对路径基于当前脚本所在目录
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+# 相对路径基于当前脚本所在目录（打包后指向exe所在目录或临时解压目录）
+if getattr(sys, 'frozen', False):
+    # PyInstaller onefile模式：数据文件解压到临时目录
+    BASE_DIR = getattr(sys, '_MEIPASS', os.path.dirname(sys.executable))
+else:
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE_DIR)
 
 from pet_window import PetWindow
